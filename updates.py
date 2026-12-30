@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from urllib.request import Request, urlopen
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 REPO = "CromBorw2e36/workstation-handover"
 
 

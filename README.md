@@ -4,9 +4,9 @@
 
 Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp trong hồ sơ cá nhân, sao lưu tài liệu được phép giữ và rà soát dữ liệu ứng dụng trước khi dọn. Bạn chọn phạm vi quét, xem từng đường dẫn và xác nhận danh sách tệp cho mỗi thao tác.
 
-**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.3.0**
+**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.3.1**
 
-[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.3.0/Ozigion-v0.3.0-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
+[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.3.1/Ozigion-v0.3.1-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
 
 ## Bắt đầu
 
@@ -39,7 +39,7 @@ Trên Windows có Python 3.10 và Tkinter, chạy từ thư mục gốc của re
 python app.py
 ```
 
-Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.3.0:
+Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.3.1:
 
 ```powershell
 python -m pip install pyinstaller==6.22.3

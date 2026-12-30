@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng Ozigion
 
-Windows x64 • Phiên bản 0.3.0
+Windows x64 • Phiên bản 0.3.1
 
 ## 1. Chọn phạm vi bàn giao
 
@@ -13,6 +13,8 @@ Nhấn Quét và đợi số lượng tệp xuất hiện. Dừng quét giữ l�
 Ví dụ, để tìm tài liệu PDF vừa sửa, nhập .pdf trong ô tìm kiếm, nhập 90 ở Sửa trong số ngày rồi nhấn Lọc. Ô Từ MB giới hạn dung lượng tối thiểu. Nhấn tiêu đề cột để sắp xếp, nhấn lại để đảo thứ tự.
 
 Dùng Ctrl để chọn từng dòng hoặc Shift để chọn một dải. Chọn tất cả kết quả áp dụng cho các dòng đang hiển thị sau khi lọc. Mở vị trí mở thư mục trong File Explorer.
+
+Dòng Đã chọn hiển thị số tệp và tổng dung lượng, kể cả khi một dòng chứa nhiều tệp. Nhấn Bỏ chọn để bắt đầu lại. Trong hộp Xem lại lựa chọn, nhập tên hoặc một phần đường dẫn rồi nhấn Tìm tiếp hoặc Enter để chuyển đến kết quả khớp. Thao tác tìm kiếm giữ nguyên toàn bộ danh sách sẽ xử lý.
 
 ## 3. Ghi nhận lịch sử giữa hai lần quét
 

@@ -18,6 +18,7 @@ from updates import VERSION, latest_release, stage_update, install_update
 
 
 BUTTON_HELP = {
+    "Bỏ chọn": "Bỏ toàn bộ lựa chọn để chọn lại từ đầu.",
     "+ Thư mục": "Chọn một thư mục cần kiểm kê. Nhấn lại để thêm vị trí khác.",
     "Loại trừ": "Chọn nhánh thư mục sẽ bỏ qua khi quét.",
     "Lưu mốc": "Lưu danh mục vừa quét thành JSON để lần sau so sánh. Nội dung tệp không được sao lưu.",
@@ -123,8 +124,12 @@ class Workspace:
             self.tree.column(col, width=width, minwidth=65)
         actions = ttk.Frame(main)
         actions.pack(fill="x")
+        self.selection_summary = ttk.Label(actions)
+        self.selection_summary.pack(side="right", padx=8)
+        self.tree.bind("<<TreeviewSelect>>", self.update_selection)
         for label, backup, clean in [("Sao lưu", True, False), ("Chỉ dọn", False, True), ("Sao lưu rồi dọn", True, True)]:
             self.btn(actions, label, lambda b=backup, c=clean: self.action(b, c))
+        self.btn(actions, "Bỏ chọn", lambda: self.tree.selection_set(()))
         self.status = ttk.Label(main)
         self.status.pack(anchor="w", pady=(10, 0))
         self.hint = ttk.Label(main, foreground="#364c68", wraplength=1050)
@@ -328,9 +333,18 @@ class Workspace:
         for g, kind, total, latest, change in sorted(rows, key=lambda row: row[idx], reverse=self.reverse):
             self.tree.insert("", "end", iid=g, values=(g, kind, size(total), date(latest), change))
         self.status.configure(text=f"{len(rows):,} kết quả • Ctrl hoặc Shift để chọn nhiều mục")
+        self.update_selection()
 
     def select_cache(self):
         self.tree.selection_set([g for g in self.tree.get_children() if self.tree.set(g, "kind") == "Cache theo tên"])
+
+    def update_selection(self, event=None):
+        count = total = 0
+        for group in self.tree.selection():
+            paths = self.groups[group]
+            count += len(paths)
+            total += sum(self.files[p][0] for p in paths)
+        self.selection_summary.configure(text=f"Đã chọn {count:,} tệp • {size(total)}")
 
     def open_location(self):
         selected = self.tree.selection()
@@ -404,10 +418,35 @@ class Workspace:
         ttk.Label(top, padding=12, text=f"{label} • {len(paths):,} tệp • {size(total)}" + (" • Xóa vĩnh viễn" if clean else "")).pack()
         if destination:
             ttk.Label(top, text="Nơi sao lưu: " + destination).pack()
-        box = tk.Text(top, height=15, width=90)
+        search = ttk.Frame(top, padding=6)
+        search.pack(fill="x")
+        ttk.Label(search, text="Tìm trong danh sách").pack(side="left")
+        term = ttk.Entry(search, width=32)
+        term.pack(side="left", padx=6)
+        feedback = ttk.Label(search)
+        box = ScrolledText(top, height=15, width=90)
         box.pack(fill="both", expand=True)
         box.insert("end", "\n".join(paths))
         box.configure(state="disabled")
+        box.tag_configure("match", background="#ffe4a1")
+        def find_next(event=None):
+            previous = box.tag_ranges("match")
+            start = previous[-1] if previous else "1.0"
+            box.tag_remove("match", "1.0", "end")
+            query = term.get().strip()
+            if not query:
+                feedback.configure(text="")
+                return
+            length = tk.IntVar()
+            options = dict(nocase=True, count=length, stopindex="end", exact=True)
+            pos = box.search(query, start, **options) or box.search(query, "1.0", **options)
+            if pos:
+                box.tag_add("match", pos, f"{pos}+{length.get()}c")
+                box.see(pos)
+            feedback.configure(text="" if pos else "Không tìm thấy")
+        ttk.Button(search, text="Tìm tiếp", command=find_next).pack(side="left")
+        feedback.pack(side="left", padx=6)
+        term.bind("<Return>", find_next)
         def confirm():
             top.destroy()
             def work():
