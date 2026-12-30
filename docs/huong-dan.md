@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng Ozigion
 
-Windows x64 • Phiên bản 0.2.1
+Windows x64 • Phiên bản 0.3.0
 
 ## 1. Chọn phạm vi bàn giao
 
@@ -50,6 +50,4 @@ Liên kết và tệp đám mây: Ozigion bỏ qua các mục Windows đánh d�
 
 ## 7. Cập nhật Ozigion
 
-Phiên bản đang chạy nằm cạnh nút Kiểm tra cập nhật. Nhấn nút để đối chiếu với bản phát hành ổn định mới nhất trên GitHub. Khi có bản mới, xác nhận để trình duyệt tải ZIP cho Windows x64. Nếu bản phát hành chưa có gói ZIP phù hợp, ứng dụng mở trang phát hành.
-
-Xuất nhật ký cần giữ, đóng ứng dụng, giải nén ZIP vào một thư mục mới rồi mở Ozigion.exe. Kiểm tra số phiên bản trên thanh công cụ. Nếu gặp lỗi kết nối, bạn có thể thử lại sau.
+Nhấn Kiểm tra cập nhật để ứng dụng tự tải gói Windows x64 mới nhất và kiểm tra SHA-256. Khi bản mới đã sẵn sàng, xác nhận để Ozigion thay tệp chạy và tự mở lại. Nếu cần xuất nhật ký, hãy hoãn khởi động lại.

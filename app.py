@@ -4,7 +4,8 @@ import os
 import queue
 import tempfile
 import threading
-import webbrowser
+import shutil
+import sys
 import tkinter as tk
 from collections import defaultdict
 from datetime import datetime
@@ -13,7 +14,7 @@ from tkinter import filedialog as fd, messagebox as mb, ttk
 from tkinter.scrolledtext import ScrolledText
 
 from storage import APP_ROOTS, CACHE, HOME, installed_names, process, scan, validate
-from updates import VERSION, latest_release
+from updates import VERSION, latest_release, stage_update, install_update
 
 
 BUTTON_HELP = {
@@ -175,22 +176,31 @@ class Workspace:
 
         def check():
             try:
-                return latest_release()
+                tag, asset = latest_release()
+                if asset and not getattr(sys, "frozen", False):
+                    raise ValueError("Bản chạy từ mã nguồn dùng git pull để cập nhật.")
+                return tag, stage_update(asset, Path(sys.executable)) if asset else None
             except (OSError, KeyError, TypeError, ValueError) as ex:
                 raise ValueError(f"Chưa kiểm tra được phiên bản. Vui lòng thử lại. {ex}") from ex
 
         def show(result):
-            tag, newer, url = result
-            if not newer:
+            tag, stage = result
+            if stage is None:
                 self.status.configure(text=f"Bạn đang dùng v{VERSION}. Bản phát hành trên GitHub: {tag}.")
                 return
-            self.status.configure(text=f"Có bản cập nhật {tag}.")
-            if mb.askyesno("Cập nhật Ozigion", f"Mở bản {tag} trên GitHub để tải về?\n\n"
-                           "Sau khi tải, xuất nhật ký cần giữ, đóng Ozigion và giải nén bản mới."):
-                if not webbrowser.open(url):
-                    mb.showinfo("Địa chỉ tải", url)
+            if mb.askyesno("Cập nhật Ozigion", f"Đã tải và kiểm tra bản {tag}. Cài đặt và mở lại Ozigion ngay?\n\n"
+                           "Phiên làm việc sẽ đóng. Nếu cần xuất nhật ký, chọn No rồi cập nhật lại sau."):
+                try:
+                    install_update(stage, Path(sys.executable))
+                except OSError as ex:
+                    shutil.rmtree(stage, ignore_errors=True)
+                    return mb.showerror("Cập nhật Ozigion", str(ex))
+                self.w.destroy()
+            else:
+                shutil.rmtree(stage, ignore_errors=True)
+                self.status.configure(text="Đã hoãn cập nhật.")
         self.run(check, show)
-        self.status.configure(text="Đang kiểm tra phiên bản trên GitHub…")
+        self.status.configure(text="Đang kiểm tra và tải bản mới nếu có…")
 
     def switch(self, mode):
         if self.busy:
