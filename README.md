@@ -1,15 +1,47 @@
-# Ozigion 0.1.0
+# Ozigion · Workstation Handover
 
-Tiện ích Windows x64 cho hồ sơ người dùng hiện tại. Giải nén và mở Ozigion.exe.
+Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp trong hồ sơ cá nhân, sao lưu tài liệu được phép giữ và rà soát dữ liệu ứng dụng trước khi dọn. Bạn chọn phạm vi quét, xem từng đường dẫn và xác nhận danh sách tệp cho mỗi thao tác.
 
-**Tệp của tôi** — Thêm nhiều thư mục, chọn thư mục loại trừ, rồi quét. Dùng Ctrl/Shift để chọn kết quả. Lưu mốc JSON ở nơi được phép và mở lại qua Đối chiếu mốc sau lần quét tiếp theo. Ngày sửa lấy từ hệ thống tệp. Lịch sử chỉ phản ánh các mốc đã lưu.
+**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.1.0**
 
-**Dọn ứng dụng** — Quét AppData và nhóm tệp theo thư mục trực tiếp. Nhấn tiêu đề cột để sắp xếp. Nhận diện cache dựa trên tên thư mục. Đối chiếu tên với danh sách gỡ cài đặt chỉ là gợi ý. Xem đường dẫn trước khi chọn xóa. Thư mục trống từ trước không xuất hiện trong bảng.
+[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.1.0/Ozigion-v0.1.0-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
 
-**Thao tác** — Chỉ sao lưu dữ liệu bạn được phép giữ. Mỗi lần sao lưu tạo một thư mục riêng, giữ cấu trúc đường dẫn và kiểm tra SHA-256. Kiểm tra danh sách tệp trong hộp xác nhận. Xóa là vĩnh viễn. Chương trình bỏ qua reparse point và chặn xóa dưới các đường dẫn OneDrive khai báo trong môi trường Windows. Với dịch vụ đồng bộ khác, hãy kiểm tra đường dẫn thủ công. Đóng ứng dụng đang sử dụng tệp trước khi dọn.
+## Bắt đầu
 
-**Nhật ký** — Xem kết quả từng tệp và xuất CSV trước khi thoát. Nhật ký và danh mục nằm trong bộ nhớ đến khi người dùng chủ động xuất. Tổng dung lượng đã xóa tính theo kích thước tệp logic.
+1. Giải nén gói ZIP và mở `Ozigion.exe` bằng tài khoản Windows đang sử dụng.
+2. Trong **Tệp của tôi**, nhấn **+ Thư mục**, chọn một thư mục trong hồ sơ Windows rồi nhấn **Quét**. Có thể thêm nhiều thư mục và loại trừ các nhánh không cần kiểm tra.
+3. Chọn vài tệp, nhấn **Sao lưu**, chọn nơi lưu được phép và xem lại danh sách trước khi xác nhận.
+4. Mở **Nhật ký phiên** để kiểm tra đường dẫn bản sao, kết quả từng tệp và mã SHA-256. Nhấn **Xuất CSV** nếu cần lưu báo cáo sau khi đóng ứng dụng.
 
-**Build** — Windows, Python 3.10 có Tk, PyInstaller 6.22.3. Chạy `python -m PyInstaller --onefile --windowed --name Ozigion app.py`. Chạy từ mã nguồn bằng `python app.py`.
+## Chức năng
 
-**Release v0.1.0** — Bản Windows đầu tiên gồm quét nhiều thư mục, mốc đối chiếu, lọc kết quả, rà AppData, sao lưu đã kiểm tra, xem trước khi xóa và xuất nhật ký.
+| Nhu cầu | Cách Ozigion xử lý |
+| --- | --- |
+| Tìm tài liệu trong nhiều thư mục | Lọc theo tên, đường dẫn, loại tệp, dung lượng tối thiểu hoặc số ngày kể từ lần sửa cuối. |
+| Đối chiếu hai lần kiểm kê | Lưu mốc JSON và đối chiếu với lần quét sau. Mốc chứa thông tin tệp, thời điểm và phạm vi quét. |
+| Rà dữ liệu ứng dụng | Quét Local và Roaming AppData, nhóm theo thư mục chứa tệp và đánh dấu các vị trí có tên thường dùng cho cache. |
+| Sao lưu trước khi dọn | Tạo thư mục đích riêng cho mỗi lần chạy, giữ cấu trúc đường dẫn và đối chiếu SHA-256 của nguồn với bản sao. |
+| Kiểm tra kết quả | Xem đường dẫn bị bỏ qua, lỗi, kết quả sao lưu và xóa trong nhật ký phiên. |
+
+**Xóa là vĩnh viễn.** Nhãn *Có thể còn sót* cần được kiểm tra thủ công. Dùng **Mở vị trí** để kiểm tra nội dung trước khi dọn. Với tài liệu cần lưu nguyên trạng để đối chiếu về sau, chọn **Sao lưu** và giữ bản gốc theo quy định của đơn vị.
+
+## Chạy từ mã nguồn
+
+Trên Windows có Python 3.10 và Tkinter, chạy từ thư mục gốc của repo:
+
+```powershell
+python app.py
+```
+
+Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.1.0:
+
+```powershell
+python -m pip install pyinstaller==6.22.3
+python -m PyInstaller --onefile --windowed --name Ozigion app.py
+```
+
+Tệp kết quả nằm tại `dist/Ozigion.exe`. Giao diện và các luồng thao tác nằm trong `app.py`. Phần quét Windows, sao lưu, xác minh và xóa tệp nằm trong `storage.py`.
+
+## Giấy phép
+
+Mã nguồn Ozigion được phát hành theo [giấy phép MIT](LICENSE).
