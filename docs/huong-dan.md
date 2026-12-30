@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng Ozigion
 
-Windows x64 • Phiên bản 0.1.0
+Windows x64 • Phiên bản 0.2.0
 
 ## 1. Chọn phạm vi bàn giao
 
@@ -47,3 +47,9 @@ Tệp thay đổi sau khi quét: đóng chương trình đang chỉnh sửa, qu�
 Liên kết và tệp đám mây: Ozigion bỏ qua các mục Windows đánh dấu là reparse point. Chương trình chặn xóa dưới những đường dẫn OneDrive được khai báo trong biến môi trường. Với các thư mục đồng bộ khác, kiểm tra tác động của việc xóa trên dịch vụ trước khi xác nhận.
 
 Ổ đích hết chỗ: kiểm tra bản sao và nhật ký, chọn nơi lưu đủ dung lượng rồi chạy lại với các tệp còn thiếu. Mỗi lần sao lưu có thư mục đích riêng.
+
+## 7. Cập nhật Ozigion
+
+Phiên bản đang chạy nằm cạnh nút Kiểm tra cập nhật. Nhấn nút để đối chiếu với bản phát hành ổn định mới nhất trên GitHub. Khi có bản mới, xác nhận để trình duyệt tải ZIP cho Windows x64. Nếu bản phát hành chưa có gói ZIP phù hợp, ứng dụng mở trang phát hành.
+
+Xuất nhật ký cần giữ, đóng ứng dụng, giải nén ZIP vào một thư mục mới rồi mở Ozigion.exe. Kiểm tra số phiên bản trên thanh công cụ. Nếu gặp lỗi kết nối, bạn có thể thử lại sau.

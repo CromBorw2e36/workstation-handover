@@ -1,10 +1,12 @@
+<img src="assets/ozigion.png" width="96" alt="Ozigion">
+
 # Ozigion · Workstation Handover
 
 Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp trong hồ sơ cá nhân, sao lưu tài liệu được phép giữ và rà soát dữ liệu ứng dụng trước khi dọn. Bạn chọn phạm vi quét, xem từng đường dẫn và xác nhận danh sách tệp cho mỗi thao tác.
 
-**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.1.0**
+**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.2.0**
 
-[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.1.0/Ozigion-v0.1.0-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
+[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.2.0/Ozigion-v0.2.0-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
 
 ## Bắt đầu
 
@@ -14,6 +16,8 @@ Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp 
 4. Mở **Nhật ký phiên** để kiểm tra đường dẫn bản sao, kết quả từng tệp và mã SHA-256. Nhấn **Xuất CSV** nếu cần lưu báo cáo sau khi đóng ứng dụng.
 
 ## Chức năng
+
+Từ v0.2.0, nút **Kiểm tra cập nhật** so sánh phiên bản đang chạy với GitHub Releases. Khi có bản mới, bạn có thể mở trình duyệt để tải ZIP, đóng ứng dụng và giải nén bản mới.
 
 | Nhu cầu | Cách Ozigion xử lý |
 | --- | --- |
@@ -33,11 +37,11 @@ Trên Windows có Python 3.10 và Tkinter, chạy từ thư mục gốc của re
 python app.py
 ```
 
-Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.1.0:
+Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.2.0:
 
 ```powershell
 python -m pip install pyinstaller==6.22.3
-python -m PyInstaller --onefile --windowed --name Ozigion app.py
+python -m PyInstaller --onefile --windowed --name Ozigion --icon assets/ozigion.ico --add-data "assets;assets" app.py
 ```
 
 Tệp kết quả nằm tại `dist/Ozigion.exe`. Giao diện và các luồng thao tác nằm trong `app.py`. Phần quét Windows, sao lưu, xác minh và xóa tệp nằm trong `storage.py`.

@@ -4,6 +4,7 @@ import os
 import queue
 import tempfile
 import threading
+import webbrowser
 import tkinter as tk
 from collections import defaultdict
 from datetime import datetime
@@ -11,6 +12,7 @@ from pathlib import Path
 from tkinter import filedialog as fd, messagebox as mb, ttk
 
 from storage import APP_ROOTS, CACHE, HOME, installed_names, process, scan, validate
+from updates import VERSION, latest_release
 
 
 def date(ns):
@@ -27,6 +29,10 @@ def size(n):
 class Workspace:
     def __init__(self, window):
         self.w = window
+        assets = Path(__file__).resolve().parent / "assets"
+        window.iconbitmap(default=str(assets / "ozigion.ico"))
+        self.images = {name: tk.PhotoImage(file=assets / (name + ".png"))
+                       for name in ("brand", "files", "apps", "history", "update")}
         window.title("Ozigion • Không gian cá nhân")
         window.geometry("1240x780")
         self.events = queue.Queue()
@@ -48,9 +54,14 @@ class Workspace:
         main.pack(fill="both", expand=True)
         nav = ttk.Frame(main)
         nav.pack(fill="x")
-        for title in ("Tệp của tôi", "Dọn ứng dụng"):
-            self.btn(nav, title, lambda t=title: self.switch(t))
-        self.btn(nav, "Nhật ký phiên", self.report)
+        ttk.Label(nav, image=self.images["brand"]).pack(side="left")
+        ttk.Label(nav, text="Ozigion", font=("Segoe UI Semibold", 17)).pack(side="left", padx=(9, 24))
+        for title, icon in (("Tệp của tôi", "files"), ("Dọn ứng dụng", "apps")):
+            self.btn(nav, title, lambda t=title: self.switch(t), icon=icon)
+        self.btn(nav, "Nhật ký phiên", self.report, icon="history")
+        ttk.Button(nav, text="Kiểm tra cập nhật", image=self.images["update"], compound="left",
+                   command=self.check_update).pack(side="right")
+        ttk.Label(nav, text=f"v{VERSION}").pack(side="right", padx=10)
         self.title = ttk.Label(main, style="Title.TLabel")
         self.title.pack(anchor="w", pady=(18, 8))
         self.scope = ttk.Frame(main)
@@ -95,8 +106,32 @@ class Workspace:
         window.after(100, self.poll)
         window.protocol("WM_DELETE_WINDOW", lambda: mb.showinfo("Đang xử lý", "Hãy đợi thao tác hoàn tất.") if self.busy else window.destroy())
 
-    def btn(self, parent, label, fn, accent=False):
-        ttk.Button(parent, text=label, command=fn, style="Accent.TButton" if accent else "TButton").pack(side="left", padx=(0, 5))
+    def btn(self, parent, label, fn, accent=False, icon=None):
+        ttk.Button(parent, text=label, command=fn, image=self.images[icon] if icon else "",
+                   compound="left", style="Accent.TButton" if accent else "TButton").pack(side="left", padx=(0, 5))
+
+    def check_update(self):
+        if self.busy:
+            return mb.showinfo("Cập nhật", "Hãy đợi thao tác hiện tại hoàn tất.")
+
+        def check():
+            try:
+                return latest_release()
+            except (OSError, KeyError, TypeError, ValueError) as ex:
+                raise ValueError(f"Chưa kiểm tra được phiên bản. Vui lòng thử lại. {ex}") from ex
+
+        def show(result):
+            tag, newer, url = result
+            if not newer:
+                self.status.configure(text=f"Bạn đang dùng v{VERSION}. Bản phát hành trên GitHub: {tag}.")
+                return
+            self.status.configure(text=f"Có bản cập nhật {tag}.")
+            if mb.askyesno("Cập nhật Ozigion", f"Mở bản {tag} trên GitHub để tải về?\n\n"
+                           "Sau khi tải, xuất nhật ký cần giữ, đóng Ozigion và giải nén bản mới."):
+                if not webbrowser.open(url):
+                    mb.showinfo("Địa chỉ tải", url)
+        self.run(check, show)
+        self.status.configure(text="Đang kiểm tra phiên bản trên GitHub…")
 
     def switch(self, mode):
         if self.busy:
