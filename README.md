@@ -49,3 +49,5 @@ Tệp kết quả nằm tại `dist/Ozigion.exe`. Giao diện và các luồng t
 ## Giấy phép
 
 Mã nguồn Ozigion được phát hành theo [giấy phép MIT](LICENSE).
+
+Chúc bạn bàn giao công việc suôn sẻ và bình an bước sang chặng đường mới. Mong rằng công việc tiếp theo sẽ thuận lợi, bạn sẽ gặp những đồng nghiệp tử tế và tìm thấy niềm vui trong những việc mình làm mỗi ngày.
