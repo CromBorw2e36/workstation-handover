@@ -2,7 +2,7 @@ import json
 import re
 from urllib.request import Request, urlopen
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 REPO = "CromBorw2e36/workstation-handover"
 
 

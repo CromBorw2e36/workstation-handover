@@ -10,9 +10,31 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog as fd, messagebox as mb, ttk
+from tkinter.scrolledtext import ScrolledText
 
 from storage import APP_ROOTS, CACHE, HOME, installed_names, process, scan, validate
 from updates import VERSION, latest_release
+
+
+BUTTON_HELP = {
+    "+ Thư mục": "Chọn một thư mục cần kiểm kê. Nhấn lại để thêm vị trí khác.",
+    "Loại trừ": "Chọn nhánh thư mục sẽ bỏ qua khi quét.",
+    "Lưu mốc": "Lưu danh mục vừa quét thành JSON để lần sau so sánh. Nội dung tệp không được sao lưu.",
+    "Đối chiếu mốc": "Sau khi quét lại, mở mốc JSON cũ để xem đường dẫn mới hoặc thuộc tính đã đổi.",
+    "Quét": "Đọc thông tin các tệp trong phạm vi đã chọn. Bước này chỉ lập danh sách.",
+    "Dừng quét": "Dừng đọc thêm tệp và giữ phần danh sách đã quét.",
+    "Lọc": "Áp dụng từ khóa, số ngày và dung lượng tối thiểu. Xóa điều kiện rồi nhấn Lọc để hiện lại tất cả.",
+    "Chọn tất cả kết quả": "Chọn mọi dòng đang hiển thị sau khi lọc.",
+    "Chọn cache đã nhận diện": "Chọn các dòng có tên thư mục thường dùng cho cache. Hãy kiểm tra trước khi dọn.",
+    "Mở vị trí": "Mở thư mục của dòng đã chọn trong File Explorer.",
+    "Sao lưu": "Tạo bản sao đã kiểm tra tại nơi bạn chọn và giữ tệp gốc.",
+    "Chỉ dọn": "Xem lại danh sách trước khi xác nhận xóa vĩnh viễn.",
+    "Sao lưu rồi dọn": "Sao lưu, kiểm tra bản sao rồi xóa từng tệp nguồn đủ điều kiện.",
+    "Nhật ký phiên": "Xem kết quả từng tệp. Dùng Xuất CSV để giữ báo cáo trước khi thoát.",
+    "Xuất CSV": "Lưu nhật ký phiên thành bảng để mở lại sau.",
+    "Quay lại": "Đóng danh sách xem trước và trở về chọn tệp.",
+    "Kiểm tra cập nhật": "Đối chiếu phiên bản đang chạy với bản phát hành trên GitHub.",
+}
 
 
 def date(ns):
@@ -59,6 +81,8 @@ class Workspace:
         for title, icon in (("Tệp của tôi", "files"), ("Dọn ứng dụng", "apps")):
             self.btn(nav, title, lambda t=title: self.switch(t), icon=icon)
         self.btn(nav, "Nhật ký phiên", self.report, icon="history")
+        self.btn(nav, "Hướng dẫn (F1)", self.help_window)
+        window.bind("<F1>", lambda _: self.help_window())
         ttk.Button(nav, text="Kiểm tra cập nhật", image=self.images["update"], compound="left",
                    command=self.check_update).pack(side="right")
         ttk.Label(nav, text=f"v{VERSION}").pack(side="right", padx=10)
@@ -102,13 +126,48 @@ class Workspace:
             self.btn(actions, label, lambda b=backup, c=clean: self.action(b, c))
         self.status = ttk.Label(main)
         self.status.pack(anchor="w", pady=(10, 0))
+        self.hint = ttk.Label(main, foreground="#364c68", wraplength=1050)
+        self.hint.pack(anchor="w")
         self.switch("Tệp của tôi")
         window.after(100, self.poll)
         window.protocol("WM_DELETE_WINDOW", lambda: mb.showinfo("Đang xử lý", "Hãy đợi thao tác hoàn tất.") if self.busy else window.destroy())
 
     def btn(self, parent, label, fn, accent=False, icon=None):
-        ttk.Button(parent, text=label, command=fn, image=self.images[icon] if icon else "",
-                   compound="left", style="Accent.TButton" if accent else "TButton").pack(side="left", padx=(0, 5))
+        button = ttk.Button(parent, text=label, command=fn, image=self.images[icon] if icon else "",
+                            compound="left", style="Accent.TButton" if accent else "TButton")
+        button.pack(side="left", padx=(0, 5))
+        if label in BUTTON_HELP:
+            for event in ("<Enter>", "<FocusIn>"):
+                button.bind(event, lambda _: self.hint.configure(text=BUTTON_HELP[label]))
+
+    def help_window(self):
+        top = tk.Toplevel(self.w)
+        top.title("Hướng dẫn sử dụng Ozigion")
+        top.geometry("730x520")
+        frame = ttk.Frame(top, padding=18)
+        frame.pack(fill="both", expand=True)
+        guide = (Path(__file__).resolve().parent / "docs" / "huong-dan.md").read_text(encoding="utf-8")
+        sections = {}
+        for section in guide.split("\n## ")[1:]:
+            heading, body = section.split("\n", 1)
+            sections[heading] = body.strip()
+        sections["Tra cứu các nút"] = "\n\n".join(f"{label}\n{hint}" for label, hint in BUTTON_HELP.items())
+        ttk.Label(frame, text="Bạn muốn làm gì?", style="Title.TLabel").pack(anchor="w")
+        menu = ttk.Combobox(frame, values=list(sections), state="readonly")
+        menu.pack(fill="x", pady=10)
+        body = ScrolledText(frame, wrap="word", font=("Segoe UI", 11), padx=16, pady=12,
+                            spacing3=5, relief="flat")
+        body.pack(fill="both", expand=True)
+        def show(*_):
+            body.configure(state="normal")
+            body.delete("1.0", "end")
+            body.insert("1.0", sections[menu.get()])
+            body.configure(state="disabled")
+            body.yview_moveto(0)
+        menu.current(3 if self.apps else 0)
+        menu.bind("<<ComboboxSelected>>", show)
+        show()
+        top.bind("<Escape>", lambda _: top.destroy())
 
     def check_update(self):
         if self.busy:
@@ -138,6 +197,8 @@ class Workspace:
             return
         self.mode = mode
         self.apps = mode == "Dọn ứng dụng"
+        self.hint.configure(text="Bắt đầu bằng Quét, chọn một dòng rồi nhấn Mở vị trí để xem thư mục."
+                            if self.apps else "Bắt đầu bằng + Thư mục → Quét → chọn tệp. Nhấn F1 để xem từng bước.")
         self.files, self.groups = {}, {}
         self.title.configure(text=mode)
         for widget in self.scope.winfo_children():

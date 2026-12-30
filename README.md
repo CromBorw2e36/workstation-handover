@@ -4,11 +4,13 @@
 
 Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp trong hồ sơ cá nhân, sao lưu tài liệu được phép giữ và rà soát dữ liệu ứng dụng trước khi dọn. Bạn chọn phạm vi quét, xem từng đường dẫn và xác nhận danh sách tệp cho mỗi thao tác.
 
-**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.2.0**
+**Windows x64 · Giao diện tiếng Việt · Phiên bản 0.2.1**
 
-[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.2.0/Ozigion-v0.2.0-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
+[Tải ứng dụng cho Windows](https://github.com/CromBorw2e36/workstation-handover/releases/download/v0.2.1/Ozigion-v0.2.1-Windows-x64.zip) · [Hướng dẫn sử dụng](docs/huong-dan.md) · [Tải hướng dẫn Word](docs/Ozigion-Huong-dan.docx)
 
 ## Bắt đầu
+
+Trong ứng dụng, nhấn **Hướng dẫn (F1)** để đọc từng bước theo màn hình đang mở. Chọn **Tra cứu các nút** để xem công dụng của từng thao tác. Khi trỏ chuột vào nút thao tác, dòng dưới bảng kết quả sẽ giải thích nút đó.
 
 1. Giải nén gói ZIP và mở `Ozigion.exe` bằng tài khoản Windows đang sử dụng.
 2. Trong **Tệp của tôi**, nhấn **+ Thư mục**, chọn một thư mục trong hồ sơ Windows rồi nhấn **Quét**. Có thể thêm nhiều thư mục và loại trừ các nhánh không cần kiểm tra.
@@ -17,7 +19,7 @@ Ozigion giúp nhân viên chuẩn bị bàn giao máy Windows: kiểm kê tệp 
 
 ## Chức năng
 
-Từ v0.2.0, nút **Kiểm tra cập nhật** so sánh phiên bản đang chạy với GitHub Releases. Khi có bản mới, bạn có thể mở trình duyệt để tải ZIP, đóng ứng dụng và giải nén bản mới.
+Từ v0.2.1, nút **Kiểm tra cập nhật** so sánh phiên bản đang chạy với GitHub Releases. Khi có bản mới, bạn có thể mở trình duyệt để tải ZIP, đóng ứng dụng và giải nén bản mới.
 
 | Nhu cầu | Cách Ozigion xử lý |
 | --- | --- |
@@ -37,11 +39,11 @@ Trên Windows có Python 3.10 và Tkinter, chạy từ thư mục gốc của re
 python app.py
 ```
 
-Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.2.0:
+Để tạo bản thực thi bằng phiên bản PyInstaller dùng cho v0.2.1:
 
 ```powershell
 python -m pip install pyinstaller==6.22.3
-python -m PyInstaller --onefile --windowed --name Ozigion --icon assets/ozigion.ico --add-data "assets;assets" app.py
+python -m PyInstaller --onefile --windowed --name Ozigion --icon assets/ozigion.ico --add-data "assets;assets" --add-data "docs/huong-dan.md;docs" app.py
 ```
 
 Tệp kết quả nằm tại `dist/Ozigion.exe`. Giao diện và các luồng thao tác nằm trong `app.py`. Phần quét Windows, sao lưu, xác minh và xóa tệp nằm trong `storage.py`.

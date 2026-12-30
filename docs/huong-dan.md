@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng Ozigion
 
-Windows x64 • Phiên bản 0.2.0
+Windows x64 • Phiên bản 0.2.1
 
 ## 1. Chọn phạm vi bàn giao
 
