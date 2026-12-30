@@ -67,7 +67,7 @@ def scan(roots, excluded, stopped, progress):
                         if entry.is_dir(follow_symlinks=False):
                             pending.append(p)
                         elif entry.is_file(follow_symlinks=False):
-                            items[str(p)] = [s.st_size, s.st_mtime_ns, s.st_ino]
+                            items[str(p)] = stamp(p)
                     except (ValueError, OSError) as ex:
                         errors.append((str(p), str(ex)))
             if len(visited) % 40 == 0:
